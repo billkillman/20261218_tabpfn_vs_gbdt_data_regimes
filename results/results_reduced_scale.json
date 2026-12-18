@@ -1,0 +1,131 @@
+{
+ "primary_metric": "roc_auc",
+ "direction": "max",
+ "metric_labels": {
+  "roc_auc": "ROC-AUC à N=100",
+  "roc_auc_largest_n": "ROC-AUC à N=500",
+  "expected_calibration_error": "ECE-10 à N=100",
+  "brier_score": "Score de Brier à N=100",
+  "fit_predict_seconds_per_row": "Réglage/ajustement + prédiction (s par ligne de test, N=500)",
+  "peak_memory_mb": "Pic de mémoire additionnel (Mo, N=500)",
+  "auc_gap_to_best_gbdt": "Écart d'AUC au meilleur GBDT (N=100)",
+  "label_permutation_auc": "AUC après mélange des étiquettes"
+ },
+ "dataset": {
+  "name": "scikit-learn/credit-card-clients",
+  "config": "default",
+  "split": "train",
+  "n_examples": 1000
+ },
+ "approaches": [
+  {
+   "name": "GBDT réglé (XGBoost ou LightGBM)",
+   "role": "reference",
+   "metrics": {
+    "roc_auc": 0.6845880842709355,
+    "roc_auc_largest_n": 0.7337911465563811,
+    "expected_calibration_error": 0.12081213725571655,
+    "brier_score": 0.17231146893320864,
+    "fit_predict_seconds_per_row": 0.00021057912050014238,
+    "peak_memory_mb": 0.00390625,
+    "auc_gap_to_best_gbdt": null,
+    "label_permutation_auc": 0.5651113215109288
+   },
+   "ci95": {
+    "roc_auc": [
+     0.649488989271598,
+     0.7221631708238851
+    ],
+    "roc_auc_largest_n": [
+     0.6955837336415756,
+     0.7741453480107052
+    ],
+    "expected_calibration_error": [
+     0.10483146786583988,
+     0.14713537815636257
+    ],
+    "brier_score": [
+     0.15441873670705375,
+     0.1911139331421236
+    ]
+   },
+   "latency_ms": {
+    "p50": 0.0,
+    "p95": 0.0,
+    "n": 2.0
+   },
+   "notes": "Recherche aléatoire 4 tirages, 2 plis ; modèle retenu par AUC de validation interne {'lightgbm': 8, 'xgboost': 2}. Qualité à N=100 (2 tirages, moyenne), coûts à N=500."
+  },
+  {
+   "name": "TabPFN-v2 sans réglage",
+   "role": "new",
+   "metrics": {
+    "roc_auc": 0.7080983277086879,
+    "roc_auc_largest_n": 0.7181268478557612,
+    "expected_calibration_error": 0.06479470928665251,
+    "brier_score": 0.15730180686553064,
+    "fit_predict_seconds_per_row": 0.01121877367600007,
+    "peak_memory_mb": 341.935546875,
+    "auc_gap_to_best_gbdt": 0.010435121021846072,
+    "label_permutation_auc": 0.5493468247375972
+   },
+   "ci95": {
+    "roc_auc": [
+     0.671640817391588,
+     0.7443880016568483
+    ],
+    "roc_auc_largest_n": [
+     0.6812337220488514,
+     0.7572689555784484
+    ],
+    "expected_calibration_error": [
+     0.05479531627893448,
+     0.08094815672188999
+    ],
+    "brier_score": [
+     0.14341535669011335,
+     0.1717436778913901
+    ],
+    "auc_gap_to_best_gbdt": [
+     -0.006225317960579402,
+     0.027448199137811158
+    ]
+   },
+   "latency_ms": {
+    "p50": 11.18,
+    "p95": 11.33,
+    "n": 2.0
+   },
+   "notes": "{\"model\": \"Prior-Labs/TabPFN-v2-clf@275f19d2add9/tabpfn-v2-classifier.ckpt\", \"checkpoint_sha256\": \"f65a35685aeef42e\", \"tabpfn_version\": \"10.5.0\", \"torch_version\": \"2.16.0+cpu\", \"device\": \"cpu\", \"n_estimators\": 1, \"cpu_threads\": 2, \"hardware\": \"CPU 4 cœurs (x86_64)\"}. Qualité à N=100 (2 tirages, moyenne), coûts à N=500."
+  }
+ ],
+ "phase": "public",
+ "scale": "reduced",
+ "seed": 42,
+ "date": "2026-12-18T03:56:25+00:00",
+ "environment": {
+  "python": "3.12.16",
+  "system": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.41",
+  "cpu": 4,
+  "ram_gb": 15.6,
+  "device": "cpu",
+  "gpu": null,
+  "scale": "reduced",
+  "versions": {
+   "torch": "2.16.0+cpu",
+   "transformers": "5.27.1",
+   "datasets": "5.2.0",
+   "sentence-transformers": "6.3.0",
+   "scikit-learn": "1.10.0",
+   "numpy": "2.5.5",
+   "pandas": "3.1.2",
+   "openai": "3.72.0",
+   "xgboost": "3.4.1"
+  }
+ },
+ "service_calls": {
+  "n": 0,
+  "failures": 0,
+  "seconds": 0
+ }
+}

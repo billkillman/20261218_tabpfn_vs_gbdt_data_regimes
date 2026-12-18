@@ -1,0 +1,134 @@
+{
+ "primary_metric": "roc_auc",
+ "direction": "max",
+ "metric_labels": {
+  "roc_auc": "ROC-AUC à N=100",
+  "roc_auc_largest_n": "ROC-AUC à N=10000",
+  "expected_calibration_error": "ECE-10 à N=100",
+  "brier_score": "Score de Brier à N=100",
+  "fit_predict_seconds_per_row": "Réglage/ajustement + prédiction (s par ligne de test, N=10000)",
+  "peak_memory_mb": "Pic de mémoire additionnel (Mo, N=10000)",
+  "auc_gap_to_best_gbdt": "Écart d'AUC au meilleur GBDT (N=100)",
+  "label_permutation_auc": "AUC après mélange des étiquettes"
+ },
+ "dataset": {
+  "name": "scikit-learn/credit-card-clients",
+  "config": "default",
+  "split": "train",
+  "n_examples": 5000
+ },
+ "approaches": [
+  {
+   "name": "GBDT réglé (XGBoost ou LightGBM)",
+   "role": "reference",
+   "metrics": {
+    "roc_auc": 0.6370187686160653,
+    "roc_auc_largest_n": 0.776469835201867,
+    "expected_calibration_error": 0.041431771456399626,
+    "brier_score": 0.16558442577437923,
+    "fit_predict_seconds_per_row": 0.0034062320283999954,
+    "peak_memory_mb": 8.12890625,
+    "auc_gap_to_best_gbdt": null,
+    "label_permutation_auc": 0.4744241848404045
+   },
+   "ci95": {
+    "roc_auc": [
+     0.6241452229350369,
+     0.6506659031545108
+    ],
+    "roc_auc_largest_n": [
+     0.7609025406337727,
+     0.7928724225510857
+    ],
+    "expected_calibration_error": [
+     0.03514466179858677,
+     0.050360106646341996
+    ],
+    "brier_score": [
+     0.15939366813908487,
+     0.172090509630194
+    ]
+   },
+   "latency_ms": {
+    "p50": 0.0,
+    "p95": 0.01,
+    "n": 3.0
+   },
+   "notes": "Recherche aléatoire 12 tirages, 3 plis ; modèle retenu par AUC de validation interne {'xgboost': 48, 'lightgbm': 30}. Qualité à N=100 (3 tirages, moyenne), coûts à N=10000."
+  },
+  {
+   "name": "TabPFN-v2 sans réglage",
+   "role": "new",
+   "metrics": {
+    "roc_auc": 0.7122568901693552,
+    "roc_auc_largest_n": 0.766157723060748,
+    "expected_calibration_error": 0.03986116899012899,
+    "brier_score": 0.14816320229137633,
+    "fit_predict_seconds_per_row": 0.004309331108400011,
+    "peak_memory_mb": 1781.6083984375,
+    "auc_gap_to_best_gbdt": 0.04434222539242919,
+    "label_permutation_auc": 0.43410911301385446
+   },
+   "ci95": {
+    "roc_auc": [
+     0.6961184038429526,
+     0.7285272367962085
+    ],
+    "roc_auc_largest_n": [
+     0.7498400135719411,
+     0.7831656613102925
+    ],
+    "expected_calibration_error": [
+     0.036524857637565585,
+     0.047991020536298556
+    ],
+    "brier_score": [
+     0.14176020256028357,
+     0.15515365513240134
+    ],
+    "auc_gap_to_best_gbdt": [
+     0.033458844081852436,
+     0.05424789796307716
+    ]
+   },
+   "latency_ms": {
+    "p50": 4.16,
+    "p95": 4.2,
+    "n": 3.0
+   },
+   "notes": "{\"model\": \"Prior-Labs/TabPFN-v2-clf@275f19d2add9/tabpfn-v2-classifier.ckpt\", \"checkpoint_sha256\": \"f65a35685aeef42e\", \"tabpfn_version\": \"10.5.0\", \"torch_version\": \"2.14.1+cu130\", \"device\": \"cuda\", \"n_estimators\": 4, \"cpu_threads\": 1, \"hardware\": \"Tesla T4\"}. Qualité à N=100 (3 tirages, moyenne), coûts à N=10000."
+  }
+ ],
+ "phase": "public",
+ "scale": "full",
+ "seed": 42,
+ "date": "2026-12-18T04:18:52+00:00",
+ "environment": {
+  "python": "3.13.18",
+  "system": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "cpu": 2,
+  "ram_gb": 12.7,
+  "device": "cuda",
+  "gpu": {
+   "name": "Tesla T4",
+   "memory_gb": 14.6
+  },
+  "scale": "full",
+  "versions": {
+   "torch": "2.14.1+cu130",
+   "transformers": "5.24.1",
+   "datasets": "5.0.1",
+   "sentence-transformers": "5.7.0",
+   "scikit-learn": "1.6.1",
+   "numpy": "2.4.6",
+   "pandas": "2.2.3",
+   "openai": "2.54.0",
+   "xgboost": "3.4.1"
+  }
+ },
+ "service_calls": {
+  "n": 0,
+  "failures": 0,
+  "seconds": 0
+ }
+}
